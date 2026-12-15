@@ -1,0 +1,7 @@
+exit: 0
+--- stdout
+period  end_date    up_last_7_days  up_last_30_days  down_last_7_days  down_last_30_days  currency  methodology
+0q      2026-12-31               0               14                 1                  5  USD       normalized
++1q     2027-03-31               0                3                 1                 15  USD       normalized
+0y      2027-09-30               2                7                 4                 23  USD       normalized
++1y     2028-09-30               2                4                 0                 10  USD       normalized

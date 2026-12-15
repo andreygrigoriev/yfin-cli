@@ -172,7 +172,7 @@ Every command explains its options with `--help`, for example `yfin history --he
 | Command | What it prints |
 |---|---|
 | `earnings SYM [--limit N]` | earnings dates with EPS estimate, reported EPS and surprise |
-| `estimates earnings\|revenue\|history\|eps-trend\|eps-revisions\|growth SYM` | analyst estimates |
+| `estimates earnings\|revenue\|history\|eps-trend\|eps-revisions\|growth SYM` | analyst estimates; the EPS ones take `--methodology gaap\|normalized` (default: the symbol's own, named in the `methodology` column) |
 | `recommendations SYM [--summary]` | analyst rating counts per month |
 | `upgrades SYM` | analyst upgrades and downgrades, newest first |
 | `price-target SYM` | low, mean, median and high price targets |

@@ -1,0 +1,7 @@
+exit: 0
+--- stdout
+quarter     period  eps_estimate  eps_actual  eps_difference  surprise  currency  methodology
+2025-12-31  -4q             2.67        2.84            0.17     6.34%  USD       gaap
+2026-03-31  -3q             1.94        2.01            0.07     3.46%  USD       gaap
+2026-06-30  -2q             1.89        2.02            0.13     6.74%  USD       gaap
+2026-09-30  -1q             1.98        2.10            0.12     5.80%  USD       gaap

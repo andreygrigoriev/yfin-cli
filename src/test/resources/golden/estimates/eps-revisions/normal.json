@@ -8,7 +8,8 @@ exit: 0
     "up_last_30_days": 7,
     "down_last_7_days": 0,
     "down_last_30_days": 14,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   },
   {
     "period": "+1q",
@@ -17,7 +18,8 @@ exit: 0
     "up_last_30_days": 1,
     "down_last_7_days": 1,
     "down_last_30_days": 2,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   },
   {
     "period": "0y",
@@ -26,7 +28,8 @@ exit: 0
     "up_last_30_days": 3,
     "down_last_7_days": 2,
     "down_last_30_days": 2,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   },
   {
     "period": "+1y",
@@ -35,6 +38,7 @@ exit: 0
     "up_last_30_days": 5,
     "down_last_7_days": 1,
     "down_last_30_days": 3,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   }
 ]

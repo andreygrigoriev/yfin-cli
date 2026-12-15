@@ -10,7 +10,8 @@ exit: 0
     "high": 2.07,
     "year_ago_eps": 1.85,
     "growth": 0.0695,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   },
   {
     "period": "+1q",
@@ -21,7 +22,8 @@ exit: 0
     "high": 3.42,
     "year_ago_eps": 2.84,
     "growth": 0.0247,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   },
   {
     "period": "0y",
@@ -32,7 +34,8 @@ exit: 0
     "high": 8.94,
     "year_ago_eps": 7.46,
     "growth": 0.1823,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   },
   {
     "period": "+1y",
@@ -43,6 +46,7 @@ exit: 0
     "high": 10.67,
     "year_ago_eps": 8.82011,
     "growth": 0.0862,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   }
 ]

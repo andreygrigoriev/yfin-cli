@@ -1,0 +1,52 @@
+exit: 0
+--- stdout
+[
+  {
+    "period": "0q",
+    "end_date": "2026-12-31",
+    "analysts": 25,
+    "avg": 2.91853,
+    "low": 2.84,
+    "high": 3.18,
+    "year_ago_eps": 2.84,
+    "growth": 0.0277,
+    "currency": "USD",
+    "methodology": "gaap"
+  },
+  {
+    "period": "+1q",
+    "end_date": "2027-03-31",
+    "analysts": 22,
+    "avg": 2.14766,
+    "low": 1.83,
+    "high": 2.48998,
+    "year_ago_eps": 2.01,
+    "growth": 0.0685,
+    "currency": "USD",
+    "methodology": "gaap"
+  },
+  {
+    "period": "0y",
+    "end_date": "2027-09-30",
+    "analysts": 40,
+    "avg": 9.43394,
+    "low": 8.16,
+    "high": 10.28,
+    "year_ago_eps": 8.98,
+    "growth": 0.0506,
+    "currency": "USD",
+    "methodology": "gaap"
+  },
+  {
+    "period": "+1y",
+    "end_date": "2028-09-30",
+    "analysts": 36,
+    "avg": 10.5986,
+    "low": 8.36,
+    "high": 12.2,
+    "year_ago_eps": 9.43394,
+    "growth": 0.123500004,
+    "currency": "USD",
+    "methodology": "gaap"
+  }
+]

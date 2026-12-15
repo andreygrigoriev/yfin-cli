@@ -9,7 +9,8 @@ exit: 0
     "30_days_ago": 1.97754,
     "60_days_ago": 1.97656,
     "90_days_ago": 2.01204,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   },
   {
     "period": "+1q",
@@ -19,7 +20,8 @@ exit: 0
     "30_days_ago": 2.9109,
     "60_days_ago": 2.90495,
     "90_days_ago": 2.9496,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   },
   {
     "period": "0y",
@@ -29,7 +31,8 @@ exit: 0
     "30_days_ago": 8.818,
     "60_days_ago": 8.80708,
     "90_days_ago": 8.76215,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   },
   {
     "period": "+1y",
@@ -39,6 +42,7 @@ exit: 0
     "30_days_ago": 9.56757,
     "60_days_ago": 9.53948,
     "90_days_ago": 9.6864,
-    "currency": "USD"
+    "currency": "USD",
+    "methodology": "gaap"
   }
 ]

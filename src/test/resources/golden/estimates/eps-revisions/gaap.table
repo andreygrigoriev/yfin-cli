@@ -1,0 +1,7 @@
+exit: 0
+--- stdout
+period  end_date    up_last_7_days  up_last_30_days  down_last_7_days  down_last_30_days  currency  methodology
+0q      2026-12-31               0               14                 1                  6  USD       gaap
++1q     2027-03-31               0                3                 1                 16  USD       gaap
+0y      2027-09-30               3                8                 4                 23  USD       gaap
++1y     2028-09-30               2                5                 0                 10  USD       gaap

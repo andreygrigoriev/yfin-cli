@@ -1,0 +1,7 @@
+exit: 0
+--- stdout
+period  end_date    analysts    avg   low   high  year_ago_eps  growth  currency  methodology
+0q      2026-12-31        24   2.92  2.84   3.18          2.84   2.69%  USD       normalized
++1q     2027-03-31        21   2.15  1.83   2.49          2.01   6.96%  USD       normalized
+0y      2027-09-30        38   9.41  8.16  10.06          8.98   4.83%  USD       normalized
++1y     2028-09-30        34  10.57  8.36  11.61          9.41  12.31%  USD       normalized

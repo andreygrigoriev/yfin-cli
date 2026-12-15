@@ -1,0 +1,48 @@
+exit: 0
+--- stdout
+[
+  {
+    "period": "0q",
+    "end_date": "2026-12-31",
+    "current": 2.91638,
+    "7_days_ago": 2.91057,
+    "30_days_ago": 2.91057,
+    "60_days_ago": 2.87721,
+    "90_days_ago": 2.87894,
+    "currency": "USD",
+    "methodology": "normalized"
+  },
+  {
+    "period": "+1q",
+    "end_date": "2027-03-31",
+    "current": 2.14993,
+    "7_days_ago": 2.15041,
+    "30_days_ago": 2.15041,
+    "60_days_ago": 2.21955,
+    "90_days_ago": 2.22636,
+    "currency": "USD",
+    "methodology": "normalized"
+  },
+  {
+    "period": "0y",
+    "end_date": "2027-09-30",
+    "current": 9.41415,
+    "7_days_ago": 9.41941,
+    "30_days_ago": 9.41941,
+    "60_days_ago": 9.57785,
+    "90_days_ago": 9.58285,
+    "currency": "USD",
+    "methodology": "normalized"
+  },
+  {
+    "period": "+1y",
+    "end_date": "2028-09-30",
+    "current": 10.57294,
+    "7_days_ago": 10.57273,
+    "30_days_ago": 10.57152,
+    "60_days_ago": 10.83869,
+    "90_days_ago": 10.83059,
+    "currency": "USD",
+    "methodology": "normalized"
+  }
+]

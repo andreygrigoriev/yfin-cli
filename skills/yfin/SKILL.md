@@ -45,7 +45,7 @@ If `command -v yfin` finds nothing, tell the user that it installs with
 | Valuation over time (market cap, P/E, EV/EBITDA…) | `valuation SYM [--quarterly\|--ttm]` |
 | Next earnings date, dividend dates | `events SYM` |
 | Past earnings: EPS estimate, actual, surprise | `earnings SYM [--limit N]` |
-| Analyst estimates | `estimates earnings\|revenue\|history\|eps-trend\|eps-revisions\|growth SYM` |
+| Analyst estimates | `estimates earnings\|revenue\|history\|eps-trend\|eps-revisions\|growth SYM`. For GAAP or non-GAAP EPS add `--methodology gaap\|normalized` to `earnings`, `history`, `eps-trend` or `eps-revisions`; the `methodology` column says which one a row uses |
 | Analyst ratings and targets | `recommendations SYM [--summary]`, `upgrades SYM`, `price-target SYM` |
 | Dividends, splits, capital gains | `dividends SYM`, `splits SYM`, `capital-gains SYM`, `actions SYM` (all, oldest first) |
 | Shares outstanding over time | `shares SYM [--start D --end D]` |

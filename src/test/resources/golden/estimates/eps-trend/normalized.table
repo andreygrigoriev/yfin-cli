@@ -1,0 +1,7 @@
+exit: 0
+--- stdout
+period  end_date    current  7_days_ago  30_days_ago  60_days_ago  90_days_ago  currency  methodology
+0q      2026-12-31     2.92        2.91         2.91         2.88         2.88  USD       normalized
++1q     2027-03-31     2.15        2.15         2.15         2.22         2.23  USD       normalized
+0y      2027-09-30     9.41        9.42         9.42         9.58         9.58  USD       normalized
++1y     2028-09-30    10.57       10.57        10.57        10.84        10.83  USD       normalized
