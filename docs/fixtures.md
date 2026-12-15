@@ -35,8 +35,8 @@ Every request first hits the cookie and crumb bootstrap, which `CliRunner` regis
 | `price-target SYM` | quoteSummary `financialData` | `quoteSummary/analysis/aapl` | `quoteSummary/analysis/spy` | `quoteSummary/not-found` |
 | `earnings SYM [--limit]` | `/v1/finance/visualization` (POST), chart (timezone) | `earnings/aapl` + `chart/aapl-tz`; `sap-de`, `cba-ax` with `chart/aapl-tz` re-zoned (⚠️ gap) | `earnings/spy`, `earnings/unknown` (no rows) | `earnings/bad-entity` |
 | `options SYM [--expiry]` | `/v7/finance/options` | `options/aapl`, `options/aapl-2029-01-19` | `options/aapl-not-an-expiration` | `options/unknown`, `options/bad-date` |
-| `news SYM…` | `/xhr/ncp` (news tabs) | `news/aapl-ncp-synthetic` | `news/empty-ncp-synthetic` | `news/not-found` |
-| `search QUERY [--news]` | `/v1/finance/search` | `search/apple`, `search/tech`, `news/search-aapl` | `search/empty` | `search/bad-request` |
+| `news SYM…` | `POST nexus-finance-prod.media.yahoo.com/` (GraphQL, one request per symbol) | `news/aapl` | `news/unknown` | `news/graphql-error` |
+| `search QUERY [--news]` | `/v1/finance/search` | `search/apple`, `search/tech` | `search/empty` | `search/bad-request` |
 | `lookup QUERY [--type]` | `/v1/finance/lookup` | `lookup/aapl-all`, `btc-crypto`, `gold-etf` | `lookup/empty` | `lookup/bad-type` |
 | `screen NAME` | `/v1/finance/screener/predefined/saved` | `screener/predefined-day-gainers`, `predefined-most-actives`, `predefined-offset` | ⚠️ gap | `screener/predefined-unknown` |
 | `sector KEY` | `/v1/finance/sectors/<key>` | `sector/technology` | `sector/minimal` | `sector/error`, `sector/unknown.html` |

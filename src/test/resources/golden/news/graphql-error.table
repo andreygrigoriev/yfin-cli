@@ -1,0 +1,6 @@
+exit: 7
+--- stdout
+symbol  time              title                                          publisher    type   related_tickers  link                                                                                   summary                                                                                   id
+AAPL    2026-12-14 14:35  Is Now a Good Time to Buy Apple (AAPL) Stock?  Motley Fool  STORY  AAPL, NVDA       https://www.fool.com/investing/2026/12/14/is-now-a-good-time-to-buy-apple-aapl-stock/  Apple stock has made many people rich, but think about its valuation before you jump in.  53733954-a2f6-3bf1-b2ca-733adb301bd9
+--- stderr
+yfin: MSFT: Yahoo news GraphQL error NOT_FOUND: Error from networkapi_subgraph - details redacted [payload: {"data":{"lightyearList":null},"errors":[{"message":"Error from networkapi_subgraph - details redacted","extensions":{"code":"NOT_FOUND","service":"networkapi_subgraph"}}]}]

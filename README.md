@@ -70,7 +70,7 @@ Check that it works:
 ```console
 $ yfin --version
 yfin 0.1.0
-yfin-core 0.2.1
+yfin-core 0.3.0
 ```
 
 ## Quick start
