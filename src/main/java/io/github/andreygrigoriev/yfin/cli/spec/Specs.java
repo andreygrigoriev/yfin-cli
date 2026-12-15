@@ -12,6 +12,7 @@ import io.github.andreygrigoriev.yfin.model.EarningsDate;
 import io.github.andreygrigoriev.yfin.model.EarningsEstimate;
 import io.github.andreygrigoriev.yfin.model.EarningsEvent;
 import io.github.andreygrigoriev.yfin.model.EarningsHistoryEntry;
+import io.github.andreygrigoriev.yfin.model.EpsMethodology;
 import io.github.andreygrigoriev.yfin.model.EpsRevisions;
 import io.github.andreygrigoriev.yfin.model.EpsTrend;
 import io.github.andreygrigoriev.yfin.model.FundHolding;
@@ -47,6 +48,7 @@ import io.github.andreygrigoriev.yfin.request.Interval;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
@@ -344,6 +346,7 @@ public final class Specs {
             .col("year_ago_eps", EarningsEstimate::yearAgoEps, PRICE)
             .col("growth", EarningsEstimate::growth, Kind.PERCENT)
             .col("currency", EarningsEstimate::currency, Kind.TEXT)
+            .col("methodology", e -> methodology(e.methodology()), Kind.TEXT)
             .build();
 
     /** Revenue estimates per period, as {@code estimates revenue} prints them. */
@@ -368,6 +371,7 @@ public final class Specs {
             .col("eps_difference", EarningsHistoryEntry::epsDifference, PRICE)
             .col("surprise", EarningsHistoryEntry::surprisePercent, Kind.PERCENT)
             .col("currency", EarningsHistoryEntry::currency, Kind.TEXT)
+            .col("methodology", e -> methodology(e.methodology()), Kind.TEXT)
             .build();
 
     /** How the mean EPS estimate moved, as {@code estimates eps-trend} prints it. */
@@ -380,6 +384,7 @@ public final class Specs {
             .col("60_days_ago", EpsTrend::sixtyDaysAgo, PRICE)
             .col("90_days_ago", EpsTrend::ninetyDaysAgo, PRICE)
             .col("currency", EpsTrend::currency, Kind.TEXT)
+            .col("methodology", e -> methodology(e.methodology()), Kind.TEXT)
             .build();
 
     /** Analysts revising their EPS estimate, as {@code estimates eps-revisions} prints them. */
@@ -391,6 +396,7 @@ public final class Specs {
             .col("down_last_7_days", EpsRevisions::downLast7Days, Kind.INTEGER)
             .col("down_last_30_days", EpsRevisions::downLast30Days, Kind.INTEGER)
             .col("currency", EpsRevisions::currency, Kind.TEXT)
+            .col("methodology", e -> methodology(e.methodology()), Kind.TEXT)
             .build();
 
     /** Expected growth of the symbol and its benchmarks, as {@code estimates growth} prints it. */
@@ -702,6 +708,11 @@ public final class Specs {
                 .col("adj_close", Bar::adjClose, PRICE)
                 .col("volume", Bar::volume, Kind.INTEGER)
                 .build();
+    }
+
+    /** {@code gaap} or {@code normalized}, the {@code --methodology} spelling. */
+    private static @Nullable String methodology(@Nullable EpsMethodology m) {
+        return m == null ? null : m.name().toLowerCase(Locale.ROOT);
     }
 
     private static @Nullable Double change(FastInfo info) {

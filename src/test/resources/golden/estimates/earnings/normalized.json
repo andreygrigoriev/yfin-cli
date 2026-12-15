@@ -1,0 +1,52 @@
+exit: 0
+--- stdout
+[
+  {
+    "period": "0q",
+    "end_date": "2026-12-31",
+    "analysts": 24,
+    "avg": 2.91638,
+    "low": 2.84,
+    "high": 3.18,
+    "year_ago_eps": 2.84,
+    "growth": 0.0269,
+    "currency": "USD",
+    "methodology": "normalized"
+  },
+  {
+    "period": "+1q",
+    "end_date": "2027-03-31",
+    "analysts": 21,
+    "avg": 2.14993,
+    "low": 1.83,
+    "high": 2.48998,
+    "year_ago_eps": 2.01,
+    "growth": 0.0696,
+    "currency": "USD",
+    "methodology": "normalized"
+  },
+  {
+    "period": "0y",
+    "end_date": "2027-09-30",
+    "analysts": 38,
+    "avg": 9.41415,
+    "low": 8.16,
+    "high": 10.05989,
+    "year_ago_eps": 8.98,
+    "growth": 0.048299998,
+    "currency": "USD",
+    "methodology": "normalized"
+  },
+  {
+    "period": "+1y",
+    "end_date": "2028-09-30",
+    "analysts": 34,
+    "avg": 10.57294,
+    "low": 8.36,
+    "high": 11.61414,
+    "year_ago_eps": 9.41415,
+    "growth": 0.123100005,
+    "currency": "USD",
+    "methodology": "normalized"
+  }
+]

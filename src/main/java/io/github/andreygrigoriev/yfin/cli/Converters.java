@@ -1,6 +1,7 @@
 package io.github.andreygrigoriev.yfin.cli;
 
 import io.github.andreygrigoriev.yfin.cli.output.Format;
+import io.github.andreygrigoriev.yfin.model.EpsMethodology;
 import io.github.andreygrigoriev.yfin.request.Frequency;
 import io.github.andreygrigoriev.yfin.request.Interval;
 import io.github.andreygrigoriev.yfin.request.LookupType;
@@ -44,6 +45,9 @@ public final class Converters {
                 .registerConverter(
                         MarketRegion.class, enumConverter("market", MarketRegion.values(), Converters::label))
                 .registerConverter(NewsTab.class, enumConverter("news tab", NewsTab.values(), Converters::label))
+                .registerConverter(
+                        EpsMethodology.class,
+                        enumConverter("EPS methodology", EpsMethodology.values(), Converters::label))
                 .registerConverter(
                         LookupType.class, enumConverter("lookup type", LookupType.values(), Converters::label))
                 .registerConverter(LocalDate.class, Converters::date)

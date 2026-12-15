@@ -1,0 +1,48 @@
+exit: 0
+--- stdout
+[
+  {
+    "period": "0q",
+    "end_date": "2026-12-31",
+    "current": 2.91853,
+    "7_days_ago": 2.91173,
+    "30_days_ago": 2.91173,
+    "60_days_ago": 2.90188,
+    "90_days_ago": 2.90471,
+    "currency": "USD",
+    "methodology": "gaap"
+  },
+  {
+    "period": "+1q",
+    "end_date": "2027-03-31",
+    "current": 2.14766,
+    "7_days_ago": 2.15037,
+    "30_days_ago": 2.15037,
+    "60_days_ago": 2.231,
+    "90_days_ago": 2.23749,
+    "currency": "USD",
+    "methodology": "gaap"
+  },
+  {
+    "period": "0y",
+    "end_date": "2027-09-30",
+    "current": 9.43394,
+    "7_days_ago": 9.42944,
+    "30_days_ago": 9.42944,
+    "60_days_ago": 9.59083,
+    "90_days_ago": 9.59571,
+    "currency": "USD",
+    "methodology": "gaap"
+  },
+  {
+    "period": "+1y",
+    "end_date": "2028-09-30",
+    "current": 10.5986,
+    "7_days_ago": 10.59913,
+    "30_days_ago": 10.59799,
+    "60_days_ago": 10.84199,
+    "90_days_ago": 10.83463,
+    "currency": "USD",
+    "methodology": "gaap"
+  }
+]

@@ -28,7 +28,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <!-- dependency versions -->
-        <yfin-core.version>0.2.1</yfin-core.version>
+        <yfin-core.version>0.3.0</yfin-core.version>
         <picocli.version>4.7.7</picocli.version>
         <!-- matches the Jackson line yfin-core is built against -->
         <jackson.version>2.22.3</jackson.version>

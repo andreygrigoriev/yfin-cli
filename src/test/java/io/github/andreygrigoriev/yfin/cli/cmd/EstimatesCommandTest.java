@@ -8,13 +8,15 @@ import io.github.andreygrigoriev.yfin.cli.testing.Fixtures;
 import io.github.andreygrigoriev.yfin.cli.testing.Golden;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /**
  * {@code estimates} reads quoteSummary's trend modules ({@code earningsTrend}, {@code
  * earningsHistory}, and the industry, sector and index trends for {@code growth}), all from one
  * recording per symbol. Yahoo answers SPY with a 404 "No fundamentals data found", which the
- * library treats as no data.
+ * library treats as no data. {@code --methodology} switches the EPS subcommands to the {@code
+ * ...Gaap} and {@code ...NonGaap} modules.
  */
 class EstimatesCommandTest {
     private static final String QUOTE_SUMMARY = "/v10/finance/quoteSummary/";
@@ -53,6 +55,38 @@ class EstimatesCommandTest {
         String dir = "estimates/" + estimates + "/";
         Golden.assertMatches(cli.run("estimates", estimates, "NOPE"), dir + "not-found.table");
         Golden.assertMatches(cli.run("estimates", estimates, "NOPE", "--format", "json"), dir + "not-found.json");
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "earnings, gaap, earningsTrendGaap, 1",
+        "earnings, normalized, earningsTrendNonGaap, 2",
+        "history, gaap, earningsHistoryGaap, 3",
+        "history, normalized, earningsHistoryNonGaap, 4",
+        "eps-trend, gaap, earningsTrendGaap, 1",
+        "eps-trend, normalized, earningsTrendNonGaap, 2",
+        "eps-revisions, gaap, earningsTrendGaap, 1",
+        "eps-revisions, normalized, earningsTrendNonGaap, 2"
+    })
+    void methodologyPicksItsModule(String estimates, String methodology, String module, int recording) {
+        // the library's aapl-eps recordings: one per GAAP/NonGaap module, in that order
+        cli.onGet(QUOTE_SUMMARY + "AAPL")
+                .query("modules", module)
+                .respond(200, Fixtures.load("quoteSummary/analysis/aapl-eps-" + recording + ".json"));
+        String dir = "estimates/" + estimates + "/";
+        Golden.assertMatches(
+                cli.run("estimates", estimates, "AAPL", "--methodology", methodology), dir + methodology + ".table");
+        Golden.assertMatches(
+                cli.run("estimates", estimates, "AAPL", "--methodology", methodology, "--format", "json"),
+                dir + methodology + ".json");
+    }
+
+    @Test
+    void unknownMethodologyIsUsageError() {
+        CliResult result = cli.run("estimates", "earnings", "AAPL", "--methodology", "ifrs");
+        assertThat(result.exitCode()).isEqualTo(2);
+        assertThat(result.err()).contains("gaap, normalized");
+        assertThat(cli.transport().requests()).isEmpty();
     }
 
     @Test

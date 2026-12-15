@@ -1,0 +1,17 @@
+exit: 7
+--- stdout
+[
+  {
+    "symbol": "AAPL",
+    "time": "2026-12-14T14:35:02Z",
+    "title": "Is Now a Good Time to Buy Apple (AAPL) Stock?",
+    "publisher": "Motley Fool",
+    "type": "STORY",
+    "related_tickers": "AAPL, NVDA",
+    "link": "https://www.fool.com/investing/2026/12/14/is-now-a-good-time-to-buy-apple-aapl-stock/",
+    "summary": "Apple stock has made many people rich, but think about its valuation before you jump in.",
+    "id": "53733954-a2f6-3bf1-b2ca-733adb301bd9"
+  }
+]
+--- stderr
+yfin: MSFT: Yahoo news GraphQL error NOT_FOUND: Error from networkapi_subgraph - details redacted [payload: {"data":{"lightyearList":null},"errors":[{"message":"Error from networkapi_subgraph - details redacted","extensions":{"code":"NOT_FOUND","service":"networkapi_subgraph"}}]}]

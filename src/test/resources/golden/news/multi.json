@@ -3,35 +3,35 @@ exit: 0
 [
   {
     "symbol": "AAPL",
-    "time": "2026-10-12T18:33:33Z",
-    "title": "Market Chatter: Apple's Tim Cook Meets Chinese Vice Premier He Lifeng",
-    "publisher": "MT Newswires",
+    "time": "2026-12-14T14:35:02Z",
+    "title": "Is Now a Good Time to Buy Apple (AAPL) Stock?",
+    "publisher": "Motley Fool",
     "type": "STORY",
-    "related_tickers": "AAPL",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-apple-apos-tim-183333193.html",
-    "summary": null,
-    "id": "35a540b0-3e49-3d82-8c58-498e22c4a3e9"
+    "related_tickers": "AAPL, NVDA",
+    "link": "https://www.fool.com/investing/2026/12/14/is-now-a-good-time-to-buy-apple-aapl-stock/",
+    "summary": "Apple stock has made many people rich, but think about its valuation before you jump in.",
+    "id": "53733954-a2f6-3bf1-b2ca-733adb301bd9"
   },
   {
     "symbol": "AAPL",
-    "time": "2026-10-12T18:17:00Z",
-    "title": "Apple cuts iPhone 18 Pro orders as AI raises the bill",
-    "publisher": "TheStreet",
+    "time": "2026-12-14T14:20:00Z",
+    "title": "Apple eyes biggest-ever iPhone rollout in ambitious 2027 product cycle",
+    "publisher": "Proactive",
     "type": "STORY",
-    "related_tickers": "AAPL",
-    "link": "https://finance.yahoo.com/technology/ai/articles/apple-cuts-iphone-18-pro-181700565.html",
-    "summary": null,
-    "id": "447cc1ff-e1b3-35d0-98c4-9dbb318c1355"
+    "related_tickers": "AAPL, APC",
+    "link": "https://www.proactiveinvestors.com/companies/news/1103496/apple-eyes-biggest-ever-iphone-rollout-in-ambitious-2027-product-cycle-1103496.html",
+    "summary": "Apple Inc (NASDAQ:AAPL, XETRA:APC) is planning a major product cycle for 2027, led by what would be its most iPhone launches in a single calendar year, Bloomberg reported. The reported schedule calls for six new iPhones in the year the device marks its 20th anniversary. Apple reportedly plans...",
+    "id": "589b6563-fa08-3913-87e7-10576f463fe4"
   },
   {
     "symbol": "AAPL",
-    "time": "2026-10-12T17:55:00Z",
-    "title": "SpaceX's Starlink could pose 3 big risks to Apple, BofA warns",
-    "publisher": "Yahoo Finance",
+    "time": "2026-12-14T14:15:53Z",
+    "title": "Apple Prepares Biggest Product Overhaul Ever for 2027",
+    "publisher": "GuruFocus.com",
     "type": "STORY",
-    "related_tickers": "SPCX, AAPL, TSLA, T, VZ, TMUS",
-    "link": "https://finance.yahoo.com/technology/article/spacexs-starlink-could-pose-3-big-risks-to-apple-bofa-warns-175500290.html",
-    "summary": null,
-    "id": "ac422392-8849-4c56-9987-715f0a4314a2"
+    "related_tickers": "AAPL",
+    "link": "https://finance.yahoo.com/technology/articles/apple-prepares-biggest-product-overhaul-141553300.html",
+    "summary": "Apple's next growth cycle could look remarkably different.",
+    "id": "211d463c-c77d-33bf-8d3f-c5156cf7f17c"
   }
 ]

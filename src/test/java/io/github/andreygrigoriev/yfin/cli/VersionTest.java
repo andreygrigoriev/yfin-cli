@@ -24,7 +24,7 @@ class VersionTest {
                 .isEqualTo("yfin " + BuildInfo.VERSION + System.lineSeparator() + "yfin-core "
                         + BuildInfo.YFIN_CORE_VERSION + System.lineSeparator());
         assertThat(BuildInfo.VERSION).doesNotContain("${");
-        assertThat(BuildInfo.YFIN_CORE_VERSION).isEqualTo("0.2.1");
+        assertThat(BuildInfo.YFIN_CORE_VERSION).isEqualTo("0.3.0");
         assertThat(err.toString()).isEmpty();
     }
 

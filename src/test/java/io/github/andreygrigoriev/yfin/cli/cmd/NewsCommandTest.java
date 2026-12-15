@@ -4,28 +4,22 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import io.github.andreygrigoriev.yfin.cli.testing.CliResult;
 import io.github.andreygrigoriev.yfin.cli.testing.CliRunner;
-import io.github.andreygrigoriev.yfin.cli.testing.Fixtures;
 import io.github.andreygrigoriev.yfin.cli.testing.Golden;
 import io.github.andreygrigoriev.yfin.spi.HttpRequest;
-import io.github.andreygrigoriev.yfin.testing.FakeTransport;
-import java.util.List;
-import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 /**
- * {@code news} posts to Yahoo's news stream ({@code /xhr/ncp}). The library's stream fixtures are
- * synthetic ({@code news/*-ncp-synthetic}): as of October 2026 the endpoint answers 404 and the
- * library falls back to the news of {@code /v1/finance/search}, which the multi-symbol cases use.
+ * {@code news} posts a GraphQL query to Yahoo's news API ({@value CliRunner#NEWS_HOST}), one
+ * request per symbol with the symbol in the body; {@link CliRunner#news} serves each symbol its
+ * fixture. The library fixtures are recorded live: {@code news/aapl}, {@code news/unknown} (no
+ * articles) and {@code news/graphql-error} (Yahoo's error for a bad list).
  */
 class NewsCommandTest {
-    private static final String NCP = "/xhr/ncp";
-    private static final String SEARCH = "/v1/finance/search";
-
     private final CliRunner cli = new CliRunner();
 
     @Test
     void stream() {
-        cli.onPost(NCP).respond(200, Fixtures.load("news/aapl-ncp-synthetic.json"));
+        cli.news("AAPL", "news/aapl.json");
         Golden.assertMatches(cli.run("news", "AAPL"), "news/normal.table");
         Golden.assertMatches(cli.run("news", "AAPL", "--format", "json"), "news/normal.json");
         Golden.assertMatches(cli.run("news", "AAPL", "--format", "csv"), "news/normal.csv");
@@ -33,24 +27,22 @@ class NewsCommandTest {
 
     @Test
     void countAndTabReachTheRequest() {
-        cli.onPost(NCP).respond(200, Fixtures.load("news/empty-ncp-synthetic.json"));
+        cli.news("AAPL", "news/unknown.json");
         assertThat(cli.run("news", "AAPL", "--count", "25", "--tab", "press-releases")
                         .exitCode())
                 .isZero();
         HttpRequest request = cli.transport().requests().stream()
-                .filter(r -> r.uri().getPath().equals(NCP))
+                .filter(r -> CliRunner.NEWS_HOST.equals(r.uri().getHost()))
                 .findFirst()
                 .orElseThrow();
-        Map<String, List<String>> q = FakeTransport.parseQuery(request.uri().getRawQuery());
-        assertThat(q).containsEntry("queryRef", List.of("pressRelease"));
-        assertThat(request.bodyAsString().orElseThrow()).contains("\"snippetCount\":25");
+        assertThat(request.bodyAsString().orElseThrow())
+                .contains("finance-US-en-US-ticker-pressrelease")
+                .contains("\"mlRecsFirst\":25");
     }
 
     @Test
-    void searchFallbackForSeveralSymbols() {
-        cli.onPost(NCP).respond(404, Fixtures.load("news/not-found.json"));
-        cli.onGet(SEARCH).query("q", "AAPL").respond(200, Fixtures.load("news/search-aapl.json"));
-        cli.onGet(SEARCH).query("q", "ZZZZNOTREAL").respond(200, Fixtures.load("news/search-unknown.json"));
+    void severalSymbols() {
+        cli.news("AAPL", "news/aapl.json").news("ZZZZNOTREAL", "news/unknown.json");
         Golden.assertMatches(cli.run("news", "AAPL", "ZZZZNOTREAL", "--count", "3"), "news/multi.table");
         Golden.assertMatches(
                 cli.run("news", "AAPL", "ZZZZNOTREAL", "--count", "3", "--format", "json"), "news/multi.json");
@@ -58,20 +50,18 @@ class NewsCommandTest {
 
     @Test
     void empty() {
-        cli.onPost(NCP).respond(200, Fixtures.load("news/empty-ncp-synthetic.json"));
+        cli.news("AAPL", "news/unknown.json");
         Golden.assertMatches(cli.run("news", "AAPL"), "news/empty.table");
         Golden.assertMatches(cli.run("news", "AAPL", "--format", "json"), "news/empty.json");
         Golden.assertMatches(cli.run("news", "AAPL", "--format", "csv"), "news/empty.csv");
     }
 
     @Test
-    void badRequestFailsOnlyThatSymbol() {
-        cli.onPost(NCP).respond(404, Fixtures.load("news/not-found.json"));
-        cli.onGet(SEARCH).query("q", "AAPL").respond(200, Fixtures.load("news/search-aapl.json"));
-        cli.onGet(SEARCH).query("q", "MSFT").respond(400, Fixtures.load("search/bad-request.json"));
-        Golden.assertMatches(cli.run("news", "AAPL", "MSFT", "--count", "1"), "news/bad-request.table");
+    void errorFailsOnlyThatSymbol() {
+        cli.news("AAPL", "news/aapl.json").news("MSFT", "news/graphql-error.json");
+        Golden.assertMatches(cli.run("news", "AAPL", "MSFT", "--count", "1"), "news/graphql-error.table");
         Golden.assertMatches(
-                cli.run("news", "AAPL", "MSFT", "--count", "1", "--format", "json"), "news/bad-request.json");
+                cli.run("news", "AAPL", "MSFT", "--count", "1", "--format", "json"), "news/graphql-error.json");
     }
 
     @Test
